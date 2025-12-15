@@ -1,0 +1,133 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+:root {
+  /* Light Mode */
+  --ifm-color-primary: #007BFF; /* Vibrant Blue */
+  --ifm-color-primary-dark: #0069E0;
+  --ifm-color-primary-darker: #0062D0;
+  --ifm-color-primary-darkest: #0052AE;
+  --ifm-color-primary-light: #1A8CFF;
+  --ifm-color-primary-lighter: #3399FF;
+  --ifm-color-primary-lightest: #4DA6FF;
+  
+  --ifm-background-color: #E0F2F7; /* Light Blue */
+  --ifm-font-color-base: #1C3D5A; /* Dark Blue Text */
+  
+  --ifm-link-color: #007BFF; /* Vibrant Blue */
+
+  --ifm-hero-background-start: #E0F2F7;
+  --ifm-hero-background-end: #B3E0F2;
+  --ifm-hero-text-color: #1C3D5A;
+
+  --ifm-card-background-color: #FFFFFF;
+  --ifm-color-emphasis-300: #DCE1E6;
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  /* Dark Mode */
+  --ifm-color-primary: #87CEEB; /* Sky Blue */
+  --ifm-color-primary-dark: #76BBD1;
+  --ifm-color-primary-darker: #6BADC2;
+  --ifm-color-primary-darkest: #5A96A8;
+  --ifm-color-primary-light: #98D7F5;
+  --ifm-color-primary-lighter: #A3DFF7;
+  --ifm-color-primary-lightest: #B2E7FA;
+  
+  --ifm-background-color: #1C3D5A; /* Dark Blue */
+  --ifm-font-color-base: #F0F8FF; /* Alice Blue Text */
+  
+  --ifm-link-color: #87CEEB; /* Sky Blue */
+
+  --ifm-hero-background-start: #1C3D5A;
+  --ifm-hero-background-end: #0D1C2A;
+  --ifm-hero-text-color: #F0F8FF;
+  
+  --ifm-card-background-color: #242526;
+  --ifm-color-emphasis-300: #404040;
+  
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background-color: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+}
+
+.footer {
+  background-color: #1C3D5A; /* Dark Blue for footer in light mode */
+}
+
+[data-theme='dark'] .footer {
+  background-color: var(--ifm-background-color); /* Use dark mode background variable */
+}
+
+@keyframes animated-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero--primary {
+  background: linear-gradient(
+    -45deg,
+    var(--ifm-hero-background-start),
+    var(--ifm-color-primary),
+    var(--ifm-hero-background-end)
+  );
+  background-size: 400% 400%;
+  animation: animated-gradient 15s ease infinite;
+  color: var(--ifm-hero-text-color);
+}
+
+/* General hover transitions */
+a, button {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Navbar links styling */
+.navbar__link {
+  color: var(--ifm-link-color);
+}
+
+.navbar__link:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+/* Navbar title hover effect */
+.navbar__title {
+  transition: transform 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+}
+
+.navbar__title:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 10px var(--ifm-color-primary), 0 0 20px var(--ifm-color-primary);
+}
+
+/* Button hover styles */
+.button--secondary:hover {
+  background-color: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+  border-color: var(--ifm-color-primary);
+}
+
+/* Hero image styles are now in src/pages/index.module.css */
+
+/* Hero text glow effect */
+.hero__title,
+.hero__subtitle {
+  text-shadow: 0 0 15px var(--ifm-color-primary), 0 0 30px var(--ifm-color-primary);
+}
