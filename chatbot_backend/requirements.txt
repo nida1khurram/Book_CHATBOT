@@ -1,0 +1,10 @@
+qdrant-client
+cohere
+requests
+beautifulsoup4
+python-dotenv
+openai-agents
+fastapi
+uvicorn
+pydantic
+google-generativeai

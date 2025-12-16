@@ -1,35 +1,31 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import webpack from 'webpack'; // Import webpack
 
 const config: Config = {
   title: 'Physical AI & Humanoid Robotics',
   tagline: 'Interactive Learning Platform',
   favicon: 'img/favicon.ico',
 
-  // Set the production url of your site here
-  url: 'https://nida1khurram.github.io',
-  // Set the /<baseUrl>/ pathname under which your site is served
+  // Corrected: Set the production url of your site here
+  url: 'https://nida1khurram.github.io/',
+  // Corrected: Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<project-name>/'
   baseUrl: '/',
-  trailingSlash: true, // Add this line to explicitly handle trailing slashes
+  trailingSlash: true,
 
-  customFields: {
-    backendUrl: process.env.BACKEND_URL || 'http://localhost:8000', // Default to localhost for development
-  },
+  // customFields: {
+  //   backendUrl: process.env.BACKEND_URL || 'http://localhost:8000', // Moved to webpack DefinePlugin
+  // },
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'nida1khurram', // Usually your GitHub org/user name.
-  projectName: 'hack-Gemini', // Usually your repo name.
-  deploymentBranch: 'gh-pages', // The branch Docusaurus will deploy to
+  organizationName: 'nida1khurram',
+  projectName: 'Book_CHATBOT',
+  deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -41,20 +37,14 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/nida1khurram/hack-Gemini/tree/main',
+            'https://github.com/nida1khurram/hack-Gemini/tree/main/',
         },
-        blog: { // Re-enable blog plugin
+        blog: {
           showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
           editUrl:
-          'https://github.com/nida1khurram/hack-Gemini/tree/main',
-            // 'https://github.com/your-github-org-or-username/physical-ai-humanoid-robotics/tree/main/frontend/',
+            'https://github.com/nida1khurram/hack-Gemini/tree/main/',
         },
-
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -62,8 +52,32 @@ const config: Config = {
     ],
   ],
 
+  plugins: [
+    // [
+    //   require.resolve('@easyops-cn/docusaurus-search-local'),
+    //   {
+    //     hashed: true,
+    //   },
+    // ],
+    // Custom plugin to configure Webpack
+    function customWebpackConfigPlugin() {
+      return {
+        name: 'custom-webpack-config-plugin',
+        configureWebpack() {
+          return {
+            plugins: [
+              new webpack.DefinePlugin({
+                'process.env.DOCUSAURUS_CHATBOT_API_URL': JSON.stringify(process.env.DOCUSAURUS_CHATBOT_API_URL || 'http://localhost:8000'),
+                'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
+              }),
+            ],
+          };
+        },
+      };
+    },
+  ],
+
   themeConfig: {
-    // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
     navbar: {
       title: 'Physical AI & Humanoid Robotics',
@@ -85,10 +99,10 @@ const config: Config = {
           position: 'right',
         },
         {
-          label: 'Login', // Custom login button
-          to: '/docs/login', // You might want to create a login page or link to an auth service
+          label: 'Login',
+          to: '/docs/intro',
           position: 'right',
-          className: 'navbar-login-btn', // Optional: for custom styling
+          className: 'navbar-login-btn',
         },
       ],
     },
@@ -153,23 +167,12 @@ const config: Config = {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
     },
-    // Dark/light mode toggle
     colorMode: {
       defaultMode: 'dark',
       disableSwitch: false,
       respectPrefersColorScheme: true,
     },
   } satisfies Preset.ThemeConfig,
-
-  // Plugin for local search
-  plugins: [
-    // [
-    //   require.resolve('@easyops-cn/docusaurus-search-local'),
-    //   {
-    //     hashed: true,
-    //   },
-    // ],
-  ],
 };
 
 export default config;

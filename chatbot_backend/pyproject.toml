@@ -1,0 +1,21 @@
+[project]
+name = "chatbot_backend"
+version = "0.1.0"
+description = "Backend for RAG Chatbot Embedding Generation"
+dependencies = [
+    "qdrant-client",
+    "cohere",
+    "requests",
+    "beautifulsoup4",
+    "python-dotenv",
+    "openai-agents",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "google-generativeai",
+]
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
